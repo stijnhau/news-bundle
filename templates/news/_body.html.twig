@@ -1,0 +1,3 @@
+{#- A post's body: sanitized HTML, or plain text with line breaks. -#}
+{% set body = post.localizedBody(app.request.locale) %}
+<div class="news-body{{ html ? ' rich-text' }}">{% if html %}{{ body|raw }}{% else %}{{ body|nl2br }}{% endif %}</div>

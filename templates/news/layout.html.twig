@@ -1,0 +1,13 @@
+{#- Every news page extends this. Override it at
+    templates/bundles/StijnhauNewsBundle/news/layout.html.twig to use your
+    own layout: keep the `news_title` and `news` blocks. -#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'stijnhau_news' %}
+
+{% block title %}{% block news_title %}{{ 'news.title'|trans }}{% endblock %}{% endblock %}
+
+{% block body %}
+    <div class="news">
+        {% block news %}{% endblock %}
+    </div>
+{% endblock %}

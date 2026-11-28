@@ -1,0 +1,13 @@
+{% extends '@StijnhauNews/news/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_news' %}
+
+{% block news_title %}{{ post.localizedTitle(app.request.locale) }} · {{ 'news.title'|trans }}{% endblock %}
+
+{% block news %}
+    <p class="breadcrumbs"><a href="{{ path('stijnhau_news_index') }}">{{ 'news.title'|trans }}</a></p>
+    <article class="card news-post" data-news-post="{{ post.id }}">
+        <h1>{{ post.localizedTitle(app.request.locale) }}</h1>
+        <p class="meta"><time datetime="{{ post.publishedAt|date('c') }}">{{ post.publishedAt|date('Y-m-d H:i') }}</time>{% if post.author %} · {{ post.author.moderationName }}{% endif %}{% if post.updatedAt %} · {{ 'news.updated'|trans({'%date%': post.updatedAt|date('Y-m-d H:i')}) }}{% endif %}</p>
+        {{ include('@StijnhauNews/news/_body.html.twig') }}
+    </article>
+{% endblock %}

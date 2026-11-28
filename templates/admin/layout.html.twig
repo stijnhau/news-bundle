@@ -1,0 +1,13 @@
+{#- Every news admin page extends this. Override it at
+    templates/bundles/StijnhauNewsBundle/admin/layout.html.twig to use your
+    admin layout: keep the `news_title` and `news_admin` blocks. -#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'stijnhau_news' %}
+
+{% block title %}{% block news_title %}{{ 'admin.title'|trans }}{% endblock %}{% endblock %}
+
+{% block body %}
+    <div class="news-admin">
+        {% block news_admin %}{% endblock %}
+    </div>
+{% endblock %}

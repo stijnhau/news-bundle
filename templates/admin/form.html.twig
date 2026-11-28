@@ -1,0 +1,16 @@
+{% extends '@StijnhauNews/admin/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_news' %}
+
+{% block news_title %}{{ (post ? 'admin.edit' : 'admin.new')|trans }} · {{ 'admin.title'|trans }}{% endblock %}
+
+{% block news_admin %}
+    <p class="breadcrumbs"><a href="{{ path('stijnhau_news_admin') }}">{{ 'admin.title'|trans }}</a></p>
+    <div class="page-head"><h1>{{ post ? post.title : 'admin.new'|trans }}</h1></div>
+    <section class="card news-compose">
+        {{ form_start(form) }}
+            {{ form_errors(form) }}
+            {{ form_rest(form) }}
+            <button type="submit">{{ (post ? 'admin.save' : 'admin.publish')|trans }}</button>
+        {{ form_end(form) }}
+    </section>
+{% endblock %}

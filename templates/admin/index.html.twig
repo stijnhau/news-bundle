@@ -1,0 +1,37 @@
+{% extends '@StijnhauNews/admin/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_news' %}
+
+{% block news_admin %}
+    <div class="page-head">
+        <h1>{{ 'admin.title'|trans }}</h1>
+        <a href="{{ path('stijnhau_news_admin_new') }}">+ {{ 'admin.new'|trans }}</a>
+    </div>
+    <section class="card">
+        {% if posts.items is empty %}
+            <p class="empty">{{ 'news.none'|trans }}</p>
+        {% else %}
+            <div class="table-scroll">
+            <table class="news-admin-posts">
+                <thead><tr><th>{{ 'form.title'|trans }}</th><th>{{ 'admin.status'|trans }}</th><th>{{ 'form.publish_at'|trans }}</th><th>{{ 'form.expires_at'|trans }}</th><th>{{ 'admin.author'|trans }}</th><th></th></tr></thead>
+                <tbody>
+                {% for post in posts.items %}
+                    <tr data-news-post="{{ post.id }}">
+                        <td><a href="{{ path('stijnhau_news_admin_edit', {id: post.id}) }}">{{ post.title }}</a>{% if post.translations is not empty %} <span class="meta">{{ post.translations|keys|map(l => l|upper)|join(', ') }}</span>{% endif %}</td>
+                        <td>{{ (post.isScheduled(now) ? 'admin.scheduled' : (post.isExpired(now) ? 'admin.expired' : 'admin.live'))|trans }}</td>
+                        <td>{{ post.publishedAt|date('Y-m-d H:i') }}</td>
+                        <td>{{ post.expiresAt ? post.expiresAt|date('Y-m-d H:i') : '-' }}</td>
+                        <td>{{ post.author ? post.author.moderationName : '-' }}</td>
+                        <td>
+                            <form method="post" action="{{ path('stijnhau_news_admin_delete', {id: post.id}) }}" onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ 'admin.confirm_delete'|trans({'%title%': post.title}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('news-' ~ post.id) }}">
+                                <button type="submit">{{ 'admin.delete'|trans }}</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

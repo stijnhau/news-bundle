@@ -1,0 +1,22 @@
+{% extends '@StijnhauNews/news/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_news' %}
+
+{% block news %}
+    <div class="page-head"><h1>{{ 'news.title'|trans }}</h1></div>
+    {% for post in posts.items %}
+        <article class="card news-post" data-news-post="{{ post.id }}">
+            <h2><a href="{{ path('stijnhau_news_show', {id: post.id}) }}">{{ post.localizedTitle(app.request.locale) }}</a></h2>
+            <p class="meta"><time datetime="{{ post.publishedAt|date('c') }}">{{ post.publishedAt|date('Y-m-d H:i') }}</time>{% if post.author %} · {{ post.author.moderationName }}{% endif %}</p>
+            {{ include('@StijnhauNews/news/_body.html.twig') }}
+        </article>
+    {% else %}
+        <p class="empty">{{ 'news.none'|trans }}</p>
+    {% endfor %}
+    {% if posts.totalPages > 1 %}
+        <nav class="news-pagination" aria-label="{{ 'pagination.label'|trans }}">
+            {% if posts.page > 1 %}<a href="{{ path('stijnhau_news_index', {page: posts.page - 1}) }}" rel="prev">{{ 'pagination.newer'|trans }}</a>{% endif %}
+            <span>{{ 'pagination.position'|trans({'%page%': posts.page, '%pages%': posts.totalPages}) }}</span>
+            {% if posts.page < posts.totalPages %}<a href="{{ path('stijnhau_news_index', {page: posts.page + 1}) }}" rel="next">{{ 'pagination.older'|trans }}</a>{% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}
